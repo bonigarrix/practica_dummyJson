@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- TOPBAR (tu diseño) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo">BG</div>
+        <div>
+          <h1 class="brand-title">PRODUCTOS</h1>
+        </div>
+      </div>
+
+      <div class="searchbar">
+        <input id="busqueda" type="search" placeholder="Buscar..." oninput="ordenarYFiltrar()" />
+        <select class="select-style" id="select-category" onchange="filtraCategoria()">
+          <option value="">Categorías...</option>
+        </select>
+
+        <select class="select-style" id="select-orden" onchange="ordenarYFiltrar()">
+          <option value="default">Ordenar por...</option>
+          <option value="price-desc">Precio: Mayor a Menor</option>
+          <option value="price-asc">Precio: Menor a Mayor</option>
+          <option value="title-asc">Título: A-Z</option>
+          <option value="title-desc">Título: Z-A</option>
+        </select>
+
+        <button class="btn-principal" type="button" onclick="BuscarProducto()">Buscar</button>
+        <button class="btn-secundario" type="button" onclick="window.location.href='add.html'">+ Nuevo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <p id="info" class="info">Cargando productos...</p>
+    </div>
+
+    <div id="contenedor-productos"></div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
